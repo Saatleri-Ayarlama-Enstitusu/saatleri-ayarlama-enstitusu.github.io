@@ -14,7 +14,7 @@ let bozuk=0,bekT=0,hZ=-9e9;
 let kay=null;const g_kay=(e,i)=>{if(kay)kay.cancel();kay=null;const k=mob&&DUR[i].k==='on'?(H-fh)/2-H*.1:0;e.style.transform=k?`translate3d(0,${k}px,0)`:''};
 function gec(z,dt){zor=1;if(!G){const y=Math.sign(hedef-p),b=atla?Math.max(2,hedef):p+y;
   if(b===p)return;
-  if(!durHazir(b)){durYukle(b);bekT=bekT||z;if(z-bekT>350&&z-hZ>2200){hZ=z;haber('Yükleniyor')}return}bekT=0;atla=false;
+  if(!durHazir(b)){durYukle(b);bekT=bekT||z;if(z-bekT>350&&z-hZ>2200){hZ=z;haber(SOZ.yuk)}return}bekT=0;atla=false;
   const n=parca(p,b);if(n&&!fil[n])filYukle(n);const e=!azal&&bozuk<2&&n&&fil[n]?filmAc(n):null,d=DUR[p],don=d.p?enKisa(ac[0],ev(d)[0]):0;
   if(b<p)geri=1;if(p===2)markaGit(0);
   G={a:p,b,n,e,z,cik:0,don,ac0:ac.slice(),sure:e?p===2&&mob?240:kis(170+Math.abs(don)*150,170,480):0,as:0};if(e){g_kay(e,p);try{e.currentTime=0}catch(_){}}}
@@ -39,5 +39,5 @@ async function sira(){const no=++yuk,s=[];for(let u=0;u<=MENZIL;u++)for(const i 
 document.addEventListener('visibilitychange',()=>{if(G&&G.e&&!document.hidden){G.e.play().catch(()=>{})}});
 
 /* ---- başlangıç */
-function basla_(){const yT=setTimeout(()=>{if(!Ac.hazir&&!Ac.bitti){$('haber').textContent='Yükleniyor';$('haber').classList.add('a')}},1500);const yK=setInterval(()=>{if(Ac.hazir||Ac.bitti){clearTimeout(yT);clearInterval(yK);$('haber').classList.remove('a')}},100);olc();seritYaz();requestAnimationFrame(kur);(async()=>{let o=false;for(let d=0;d<3&&!o;d++)try{o=await acYukle()}catch(e){console.warn(e);await new Promise(r=>setTimeout(r,900))}
+function basla_(){const yT=setTimeout(()=>{if(!Ac.hazir&&!Ac.bitti){$('haber').textContent=SOZ.yuk;$('haber').classList.add('a')}},1500);const yK=setInterval(()=>{if(Ac.hazir||Ac.bitti){clearTimeout(yT);clearInterval(yK);$('haber').classList.remove('a')}},100);olc();seritYaz();requestAnimationFrame(kur);(async()=>{let o=false;for(let d=0;d<3&&!o;d++)try{o=await acYukle()}catch(e){console.warn(e);await new Promise(r=>setTimeout(r,900))}
  if(!o){await kareYukle('on');Ac.bitti=true;Ac.ad=1;zor=1;B.classList.remove('acilis')}rakYukle().catch(()=>{});await kureYukle('bahce');await filYukle('bahce_i');if(Ac.bitti)sira();else{await kureIndir('kapi');await filYukle('kapi_i')}})()}

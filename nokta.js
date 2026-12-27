@@ -59,8 +59,9 @@ function yerles(zorla){const g=DUR[durak]&&DUR[durak].p;if(g){const a=ac[0].toFi
  for(const q of Nk){const y=g?izdus(q.n.g[0],q.n.g[1]):ac_?acYer(q.y[0],q.y[1]):[q.y[0]*s+ox,q.y[1]*s+oy];const yok=!y||y[0]<26||y[0]>W-26||y[1]<22||y[1]>H-70;if(y){q.X=y[0];q.Y=y[1];q.e.style.transform=`translate3d(${y[0].toFixed(1)}px,${y[1].toFixed(1)}px,0)`}q.e.classList.toggle('disari',yok);if(!g)q.e.hidden=yok;q.e.classList.toggle('sol',q.X>W-210)}
  if(acikN){if(g)cizgiYer();else levhaYer()}}
 let LK=null;
+function levhaYaz(n){$('lAd').textContent=n.ad;$('lR').textContent=n.r;$('lS').textContent=n.s?SOZ.sayfa(n.s):'';$('lS').hidden=!n.s;$('lB').textContent=n.b||'';$('lB').hidden=$('lC').hidden=!n.b}
 function levhaAc(n,e){const q=Nk.find(x=>x.n===n);if(!q)return;acikN=q;elle=1;hv=[0,0];for(const x of Nk)x.e.classList.toggle('secili',x===q);
- $('lAd').textContent=n.ad;$('lR').textContent=n.r;$('lS').textContent=n.s?'Sayfa '+n.s:'';$('lS').hidden=!n.s;$('lB').textContent=n.b||'';$('lB').hidden=$('lC').hidden=!n.b;levha.scrollTop=0;levha.classList.remove('a');cizgi.classList.remove('a');levhaYer();void levha.offsetWidth;levha.classList.add('a');cizgi.classList.add('a');B.classList.add('acik');levha.focus({preventScroll:true})}
+ levhaYaz(n);levha.scrollTop=0;levha.classList.remove('a');cizgi.classList.remove('a');levhaYer();void levha.offsetWidth;levha.classList.add('a');cizgi.classList.add('a');B.classList.add('acik');levha.focus({preventScroll:true})}
 /* Mac'te levha nesnenin yanında, dik telefonda altta. 360'ta önce bakış döner, nesne levhanın yanına gelir */
 function levhaYer(){const q=acikN,kure=!!q.n.g,ust=$('marka').classList.contains('kose')?$('marka').offsetHeight+(mob?30:36):16;let l,t,w,h,yn,qx=q.X,qy=q.Y;
  if(mob){w=W-28;levha.style.width=w+'px';h=levha.offsetHeight;l=14;t=H-h-16;yn='alt';if(kure){qx=W/2;qy=Math.max(ust+44,(ust+t)/2)}else if(q.Y>t-12){t=Math.max(ust,Math.min(q.Y-h-46,H*.12));yn='ust'}}
@@ -69,7 +70,7 @@ function levhaYer(){const q=acikN,kure=!!q.n.g,ust=$('marka').classList.contains
 function cizgiYer(){const q=acikN,[l,t,w,h,yn]=LK,x=kis(q.X,l,l+w),y=yn==='alt'||yn==='ust'?kis(q.Y,t,t+h):kis(q.Y,t+22,t+h-22),dx=x-q.X,dy=y-q.Y,u=Math.hypot(dx,dy)||1,b=q.n.ana?12:10;cizgi.style.width=mob&&u>260?0:Math.max(0,u-b)+'px';cizgi.style.left=q.X+dx/u*b+'px';cizgi.style.top=q.Y+dy/u*b-1+'px';cizgi.style.setProperty('--a',Math.atan2(dy,dx)+'rad')}
 function levhaKapat(od=1){if(!acikN)return;const e=acikN.e;acikN=null;hedB=null;for(const x of Nk)x.e.classList.remove('secili');levha.classList.remove('a');cizgi.classList.remove('a');B.classList.remove('acik');if(od&&levha.contains(document.activeElement))e.focus({preventScroll:true})}
 $('lX').onclick=()=>levhaKapat();
-sahne.addEventListener('click',e=>{if(acikN&&!e.target.closest('#levha,.isik,#serit'))levhaKapat()});
+sahne.addEventListener('click',e=>{if(acikN&&!e.target.closest('#levha,.isik,#serit,#dil'))levhaKapat()});
 /* fare yaklaşınca ad belirir */
 sahne.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!Nk.length||tut)return;let en=null,u=120;for(const q of Nk){if(q.e.hidden||q.e.classList.contains('disari'))continue;const d=Math.hypot(q.X-e.clientX,q.Y-e.clientY);if(d<u){u=d;en=q}}for(const q of Nk)q.e.classList.toggle('yakin',q===en)},{passive:true});
 $('marka').onclick=()=>{levhaKapat(0);if(Ar.ac){arKapat();if(p===2)return}git(2,1)};

@@ -1,4 +1,9 @@
 'use strict';
+/* sitenin kökü sabitlenir: adres /en/ olunca dosyalar yine kökten gelir. Yalnız adresini değiştirebildiğimiz yerlerde */
+const KOK=/(^|\.)(github\.io|pages\.dev)$|^localhost$/.test(location.hostname)?new URL('.',document.baseURI).href:'';
+if(KOK){const b=document.querySelector('base')||document.head.appendChild(document.createElement('base'));b.href=KOK}
+/* betiklerin yazdığı sözler; dil.js İngilizcesiyle değiştirir */
+const SOZ={sayfa:s=>'Sayfa '+s,yuk:'Yükleniyor',foto:j=>`Fotoğraf ${j}, büyüt`,galeri:'Galeri',film:'Saatleri Ayarlama Enstitüsü 1:1, film',alt:''};
 const $=i=>document.getElementById(i),B=document.body,kis=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),kar=(a,b,u)=>a+(b-a)*u,yavas=u=>1-Math.pow(1-kis(u),3),RD=Math.PI/180;
 const azal=matchMedia('(prefers-reduced-motion:reduce)').matches,film=$('kare'),X=film.getContext('2d',{alpha:false}),sahne=$('sahne');
 /* Tarayıcı ne kadarını kaldırır: parmakla kullanılan cihazda belleğe az şey konur. Sayfa az önce yarıda kapandıysa (bellek) daha da az */
@@ -55,7 +60,7 @@ sahne.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();yaklas(Math.
 
 /* parmak ve fare: 360'ta sürükleyince bakılır; parmak düz yukarı aşağı giderse durak değişir */
 const par=new Map;let tut=null;
-const disi=e=>e.target.closest('button,a,#levha,#kunyeL,#serit,#kapanis,#arsiv');
+const disi=e=>e.target.closest('button,a,#levha,#kunyeL,#serit,#kapanis,#arsiv,#dil');
 sahne.addEventListener('pointerdown',e=>{if(disi(e)||e.button)return;par.set(e.pointerId,[e.clientX,e.clientY]);if(par.size===2){tut=null;const[a,b]=[...par.values()];par.ara=Math.hypot(a[0]-b[0],a[1]-b[1]);return}tut={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,m:'',f:e.pointerType!=='touch',z:performance.now()};dur360()});
 addEventListener('pointermove',e=>{if(!par.has(e.pointerId))return;par.set(e.pointerId,[e.clientX,e.clientY]);if(par.size===2){const[a,b]=[...par.values()],u=Math.hypot(a[0]-b[0],a[1]-b[1]);if(par.ara)yaklas(par.ara/u);par.ara=u;return}
  if(!tut||tut.id!==e.pointerId)return;const kure=DUR[p]&&DUR[p].p&&!G,dx=e.clientX-tut.x0,dy=e.clientY-tut.y0;
