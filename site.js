@@ -60,7 +60,7 @@ sahne.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();yaklas(Math.
 
 /* parmak ve fare: 360'ta sürükleyince bakılır; parmak düz yukarı aşağı giderse durak değişir */
 const par=new Map;let tut=null;
-const disi=e=>e.target.closest('button,a,#levha,#kunyeL,#serit,#kapanis,#arsiv,#dil');
+const disi=e=>e.target.closest('button,a,#levha,#kunyeL,#serit,#kapanis,#arsiv');
 sahne.addEventListener('pointerdown',e=>{if(disi(e)||e.button)return;par.set(e.pointerId,[e.clientX,e.clientY]);if(par.size===2){tut=null;const[a,b]=[...par.values()];par.ara=Math.hypot(a[0]-b[0],a[1]-b[1]);return}tut={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,m:'',f:e.pointerType!=='touch',z:performance.now()};dur360()});
 addEventListener('pointermove',e=>{if(!par.has(e.pointerId))return;par.set(e.pointerId,[e.clientX,e.clientY]);if(par.size===2){const[a,b]=[...par.values()],u=Math.hypot(a[0]-b[0],a[1]-b[1]);if(par.ara)yaklas(par.ara/u);par.ara=u;return}
  if(!tut||tut.id!==e.pointerId)return;const kure=DUR[p]&&DUR[p].p&&!G,dx=e.clientX-tut.x0,dy=e.clientY-tut.y0;

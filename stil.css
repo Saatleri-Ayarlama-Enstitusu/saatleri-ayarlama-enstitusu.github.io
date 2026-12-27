@@ -177,13 +177,3 @@ button:focus-visible{outline:2px solid var(--bakir);outline-offset:2px}
 @supports not (aspect-ratio:1){.kf{width:calc((100vh - 200px)*.36)}.bf{width:min(calc(100vw - 180px),calc((100vh - 44px)*.8))}#siK iframe{height:min(56.25vw,100vh)}
 @media (orientation:portrait){.kf{width:100%;height:0;padding-top:125%;position:relative}.foto .kf img{position:absolute;top:0;left:0}.bf{width:min(100vw,calc((100vh - 186px)*.8))}}}
 .acilis #haber{color:#3d281a;text-shadow:none}
-
-/* dil: geniş ekranda sağ üstte, telefonda adın solunda; adla birlikte görünür */
-#dil{position:absolute;z-index:4;right:18px;top:20px;margin:0;display:flex;opacity:0;visibility:hidden;transition:opacity .6s,color .5s;color:#fdf8ee;text-shadow:0 1px 2px rgba(20,14,8,.65),0 0 12px rgba(20,14,8,.5)}#yapan.a~#dil{opacity:1;visibility:visible}
-#dil button{min-width:0;min-height:0;margin:0;padding:12px 9px;font:400 15px/1.1 K,Georgia,serif;letter-spacing:.03em;color:inherit;text-shadow:inherit;background:none;border:0;box-shadow:none;border-radius:4px;opacity:.62}#dil button+button::before{content:"";position:absolute;left:0;top:30%;bottom:30%;width:1px;background:currentColor;opacity:.6}#dil button{position:relative}
-#dil button[aria-pressed=true]{opacity:1;text-decoration:underline;text-decoration-color:#d2662f;text-decoration-thickness:2px;text-underline-offset:5px}@media(hover:hover){#dil button:hover{opacity:1}}
-#yapan.kagitta~#dil,.arsivde #dil{color:#3a2416;text-shadow:none}.fotoda #dil{opacity:0!important;visibility:hidden!important}
-@media (orientation:portrait){#dil{right:100px;top:calc(max(6px,env(safe-area-inset-top)) + 10px)}#dil button{font-size:14px}.arsivde #dil{right:162px;top:calc(max(6px,env(safe-area-inset-top)) + 17px)}}
-@media (max-height:520px) and (orientation:landscape){#dil{left:10px;right:auto;top:9px}#marka.kose~#dil,.arsivde #dil{left:auto;right:104px}#dil button{font-size:14px}.arsivde #marka~#dil{right:162px;top:11px}}
-@media (orientation:portrait) and (max-height:760px){#dil{transform:translateY(-12px)}#marka.kose~#dil,.arsivde #dil{transform:none}}
-@media (orientation:portrait) and (max-width:350px){.arsivde #dil{display:none}}

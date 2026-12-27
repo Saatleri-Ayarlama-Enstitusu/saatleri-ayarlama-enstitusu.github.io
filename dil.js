@@ -87,7 +87,7 @@ nokta:{
  ['Hall within a hall','On the second floor there are two round halls, one inside the other. They stand for the wheels and cogs of the clock.'],
  ['Back garden','In front of pavilion six, too, there is a garden in the shape of a clock.']]}};
 
-let dil='tr';const dilE=$('dil');
+let dil='tr';
 /* Türkçesi yerinde duranlar bir kez saklanır */
 for(const s of CEVIRI.sabit)if(s[2]===0){const e=document.querySelector(s[0]);s[2]=e?e.innerHTML:''}
 for(const d in NOKTA)NOKTA[d].forEach(n=>n.tr=[n.ad,n.r,n.b]);CIZ.forEach(c=>c.tr=[c.ad,c.b]);DUR.forEach(d=>d.tr=d.ad);
@@ -100,8 +100,6 @@ function dilKoy(d){if(d===dil)return;dil=d;const en=d==='en',i=en?1:0;document.d
  // açık olan ne varsa yerinde değişir
  for(const q of Nk){q.e.setAttribute('aria-label',q.n.ad);q.e.firstChild.textContent=q.n.ad}if(acikN){levhaYaz(acikN.n);levhaYer()}
  if(Ar.ac&&arK.lastElementChild){const c=CIZ[Ar.i],k=arK.lastElementChild;if(!c.f){k.querySelector('b').textContent=c.ad;k.querySelector('span').textContent=c.b}else k.querySelectorAll('.kf').forEach((b,j)=>b.setAttribute('aria-label',SOZ.foto(j+1)))}
- for(const b of dilE.children)b.setAttribute('aria-pressed',b.lang===d);
  if(Ac.hazir)adOlc();yaK='';yapanYer();arSerit();seritOrta(0);zor=1}
-/* adres de değişir: /en/ paylaşılınca doğrudan İngilizce açılır. Adresi değişemeyen yerde seçim oturumda tutulur */
-for(const b of dilE.children)b.onclick=e=>{e.stopPropagation();const d=b.lang;if(d===dil)return;dilKoy(d);let ok=0;if(KOK)try{history.replaceState(null,'',KOK+(d==='en'?'en/':''));ok=1}catch(_){}if(!ok)SS.koy('dil',d==='en'?1:2)};
-{const o=SS.al('dil');if(o?o===1:document.documentElement.lang==='en'){dil='tr';dilKoy('en')}}
+/* dili yalnız link belirler: ana adres Türkçe, /en/ İngilizce. Sayfada dil geçişi yok */
+if(document.documentElement.lang==='en'){dilKoy('en')}

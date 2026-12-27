@@ -70,7 +70,7 @@ function levhaYer(){const q=acikN,kure=!!q.n.g,ust=$('marka').classList.contains
 function cizgiYer(){const q=acikN,[l,t,w,h,yn]=LK,x=kis(q.X,l,l+w),y=yn==='alt'||yn==='ust'?kis(q.Y,t,t+h):kis(q.Y,t+22,t+h-22),dx=x-q.X,dy=y-q.Y,u=Math.hypot(dx,dy)||1,b=q.n.ana?12:10;cizgi.style.width=mob&&u>260?0:Math.max(0,u-b)+'px';cizgi.style.left=q.X+dx/u*b+'px';cizgi.style.top=q.Y+dy/u*b-1+'px';cizgi.style.setProperty('--a',Math.atan2(dy,dx)+'rad')}
 function levhaKapat(od=1){if(!acikN)return;const e=acikN.e;acikN=null;hedB=null;for(const x of Nk)x.e.classList.remove('secili');levha.classList.remove('a');cizgi.classList.remove('a');B.classList.remove('acik');if(od&&levha.contains(document.activeElement))e.focus({preventScroll:true})}
 $('lX').onclick=()=>levhaKapat();
-sahne.addEventListener('click',e=>{if(acikN&&!e.target.closest('#levha,.isik,#serit,#dil'))levhaKapat()});
+sahne.addEventListener('click',e=>{if(acikN&&!e.target.closest('#levha,.isik,#serit'))levhaKapat()});
 /* fare yaklaşınca ad belirir */
 sahne.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!Nk.length||tut)return;let en=null,u=120;for(const q of Nk){if(q.e.hidden||q.e.classList.contains('disari'))continue;const d=Math.hypot(q.X-e.clientX,q.Y-e.clientY);if(d<u){u=d;en=q}}for(const q of Nk)q.e.classList.toggle('yakin',q===en)},{passive:true});
 $('marka').onclick=()=>{levhaKapat(0);if(Ar.ac){arKapat();if(p===2)return}git(2,1)};
