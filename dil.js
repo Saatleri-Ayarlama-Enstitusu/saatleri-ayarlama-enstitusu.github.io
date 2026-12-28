@@ -25,7 +25,7 @@ sabit:[
  ['#kunyeL p:nth-of-type(7)','h',0,'<b>Models:</b> <a href="https://sketchfab.com/3d-models/mimar-sinan-29b7cc9ea70943adb5c3a8af3e1f854e" target="_blank" rel="noopener">Mimar Sinan</a> bust (Borabey74), Dennis Posed 004 (<a href="https://sketchfab.com/renderpeople" target="_blank" rel="noopener">Renderpeople</a>), <a href="https://sketchfab.com/3d-models/fedora-hat-008a0b9867c241a190eb5941f5b4dffb" target="_blank" rel="noopener">Fedora Hat</a> (alexnoiseless); <a href="https://creativecommons.org/licenses/by/4.0/deed.en" target="_blank" rel="noopener">CC BY 4.0</a>.'],
  ['#arB small','h',0,'Bust on the roof: “Mimar Sinan”, Borabey74, <a href="https://sketchfab.com/3d-models/mimar-sinan-29b7cc9ea70943adb5c3a8af3e1f854e" target="_blank" rel="noopener">Sketchfab</a>, CC BY 4.0']],
 baslik:['Saatleri Ayarlama Enstitüsü 1:1','The Time Regulation Institute 1:1'],
-giris:['Romandaki betimlemeler temel alındı, romanın üslubu ve dönemin mimari tarzıyla hayal edilip modellendi.','The building in Tanpınar’s The Time Regulation Institute, imagined and modelled from the novel’s descriptions, style and period.'],
+giris:['Tanpınar’ın hayal ettiği bina, romanın üslubu ve dönemin mimari tarzıyla modellendi.','The building Tanpınar imagined, modelled in the style of the novel and the architecture of its period.'],
 soz:{tr:{...SOZ},en:{sayfa:s=>(s.includes(',')?'Pages ':'Page ')+s,yuk:'Loading',foto:j=>`Photo ${j}, enlarge`,galeri:'Gallery',film:'Saatleri Ayarlama Enstitüsü 1:1, film',alt:'&texttrack=en'}},
 durak:['Line','Model','Front','Garden','Door','Entrance','Hall','Inside the column','Roof','From above','Pavilions','Number six','End'],
 /* çizimler: ad, alt yazı */
