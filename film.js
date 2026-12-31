@@ -5,7 +5,7 @@ const Fi={id:'',h:'',k:$('siK'),el:$('sinema'),don:null};
 {const m=VIMEO.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+)|.*[?&]h=(\w+))?/);if(m){Fi.id=m[1];Fi.h=m[2]||m[3]||''}}
 function sinemaAc(e){if(!Fi.id||filmde)return;if(acikN)levhaKapat(0);
  filmde=1;Fi.don=e&&e.currentTarget;const f=document.createElement('iframe');f.title=SOZ.film;f.allow='autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
- f.src=`https://player.vimeo.com/video/${Fi.id}?${Fi.h?`h=${Fi.h}&`:''}autoplay=1&title=0&byline=0&portrait=0&dnt=1&playsinline=1${SOZ.alt}`;Fi.k.replaceChildren(f);Fi.el.hidden=false;Fi.el.offsetWidth;Fi.el.classList.add('a');sahne.inert=true;$('siX').focus({preventScroll:true})}
+ f.src=`https://player.vimeo.com/video/${Fi.id}?${Fi.h?`h=${Fi.h}&`:''}autoplay=1&title=0&byline=0&portrait=0&playsinline=1${SOZ.alt}`;Fi.k.replaceChildren(f);Fi.el.hidden=false;Fi.el.offsetWidth;Fi.el.classList.add('a');sahne.inert=true;$('siX').focus({preventScroll:true})}
 /* kapanınca kaldığı yere dönülür. Telefon film boyunca döndüyse sayfa öteki kadrajla yeniden açılır, yine aynı durağa gelir */
 function sinemaKapat(){if(!filmde)return;Fi.k.replaceChildren();Fi.el.classList.remove('a');sahne.inert=false;filmde=0;
  if(innerHeight>innerWidth!==mob){try{sessionStorage.filmden=hedef}catch(_){}return location.reload()}
